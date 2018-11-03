@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 [Battlegrounds](http://wowwiki.wikia.com/wiki/Battleground) are one of the funniest things of World of Warcraft. One of the reasons I've created the [PvPstats system](https://github.com/ShinDarth/PvPstats) was to enhance them by adding an extra level of competition, giving players one more reason to queue for BG and increase the amount of games of the server.
 
@@ -20,6 +20,20 @@ This guide is for administrator of WoW private servers of all sizes. Most of the
 
 Most of my suggestions listed below **do not require much effort to be introduced**. This is it: in my experience I've noticed that there are some very easy but important things to be done in a private server that would make the PvP experience much better... if only the server administrator had thought about it.
 
-## How to increase the amount of played Battlegrounds
+# How to increase the amount of played Battlegrounds
 
-TODO
+## 1) Don't wait for level 80 to join BGs
+
+Don't make your players wait until level 80 (or whatever is the maximum level of your expansion), PvP until level 79 matters too!
+
+It is very common for small and medium size private servers to have zero or very little activity in Battlegrounds of brackets prior to 80 (10-19, 20-29, etc...). The good news is, this can be changed with some little efforts. Keep reading.
+
+### Change the MinPlayersPerTeam default value of Battlegrounds
+
+Trust me, a **Warsong Gulch** is fun even with 2 vs 2 players. Once it's started, it's even easier that more players will join. Then of course, the more the merrier. It is **crucial** to change this limit if you want to see people joining Battlegrounds at the earliest levels (10-19), since it's the only one they can join. There is another good reason to do it: people at level 80 might not always have the numbers to start a Random Battleground (for example in late night hours or in very small servers). Just do your players a favour and do it: **set _MinPlayersPerTeam_ of Warsong Gulch to 2**.
+
+**Arathi Basin** and **Eye of The Storm** can have their _MinPlayersPerTeam_ set to **4 or 3**. Isn't boring to play an Arathi Basin in 3 vs 3? Probably it is. But keep in mind that if you have 3 players per faction waiting in the queue for the BG to start, they might get bored and leave the queue to do something else or even go offline. So when other players will queue, they will not reach the right number too. On the other hand, if the BG starts at 3vs3, they will stay there and more players will most likely join them soon.
+
+You probably want to set the _MinPlayersPerTeam_ value of the **Random Battleground** the same as the one you set for Arathi Basin and Eye of The Storm. According to my experience, the best value is probably **between 3 and 5** (depends on the server population).
+
+TO BE CONTINUED...
