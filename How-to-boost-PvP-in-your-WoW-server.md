@@ -92,4 +92,12 @@ A different story is for twinks of level 19: there you do need a lot of PvE to p
 
 You might want to inform your players of this possibility, to lock your exp you need an <Experience Eliminator> NPC. There is [one in Stormwind](https://wotlk-twinhead.twinstar.cz/?npc=35365) and [one in Orgrimmar](https://wotlk-twinhead.twinstar.cz/?npc=35364). Not very easy to be seen. Also, everytime you lock/unlock your exp you need 10 gold. It is nothing for an 80 characters, but an impossible price for a newcomer who has its first 19 character and wants to lock it. You may want to reduce this ridiculous price. 
 
+## 4) Give periodic Awards for PvPstats winners
+
+_TODO_ 
+
+## 5) Forbid abusing the BG queue and punish abusers
+
+_TODO_ 
+
 TO BE CONTINUED...
