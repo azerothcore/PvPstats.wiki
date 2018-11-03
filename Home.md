@@ -1,0 +1,1 @@
+- [How to install PvPstats in your WoW server](https://github.com/ShinDarth/PvPstats/blob/master/docs/INSTALL-TrinityCore.md)
