@@ -20,9 +20,31 @@ This guide is for administrator of WoW private servers of all sizes. Most of the
 
 Most of my suggestions listed below **do not require much effort to be introduced**. This is it: in my experience I've noticed that there are some very easy but important things to be done in a private server that would make the PvP experience much better... if only the server administrator had thought about it.
 
-# How to increase the amount of played Battlegrounds
+# How to increase the amount of Battlegrounds
 
-## 1) Don't wait for level 80 to join BGs
+## 1) Use a Team-queue Announcer
+
+In 2015 I've created a simple mechanism to globally announce to your players whenever a faction is ready to join a battleground for a specific level bracket. So whenever the MinPlayersPerTeam is reached to start a BG, a global announcement text will be displayed, like:
+
+> [BG Queue Announcer]: [10-19] Alliance is ready to start Warsong Gulch
+
+or:
+
+> [BG Queue Announcer]: [80] Horde is ready to start Random battleground
+
+and so on.
+
+The implementation is available [**here**](https://github.com/ShinDarth/TrinityCore/commit/b9a88638ca0037ec7a1e15aa604ffd2b817cefa4). By default it excludes the level 80 to avoid too much spam, but you might want to remove this limitation for very small  servers (to do so, just remove the ` && q_min_level != 80` part in the outermost `if` condition).
+
+## 2) Enable the Battleground.QueueAnnouncer
+
+I bet you did it already, but if you didn't, open your [worldserver.conf](https://github.com/TrinityCore/TrinityCore/blob/3.3.5/src/server/worldserver/worldserver.conf.dist) and set:
+
+`Battleground.QueueAnnouncer.Enable = 1`
+
+It's nice for players to see how many other players they need to start a BG, so they can talk to each other and call more people.
+
+## 3) Don't wait for level 80 to join BGs
 
 Don't make your players wait until level 80 (or whatever is the maximum level of your expansion), PvP until level 79 matters too!
 
@@ -35,5 +57,23 @@ Trust me, a **Warsong Gulch** is fun even with 2 vs 2 players. Once it's started
 **Arathi Basin** and **Eye of The Storm** can have their _MinPlayersPerTeam_ set to **4 or 3**. Isn't boring to play an Arathi Basin in 3 vs 3? Probably it is. But keep in mind that if you have 3 players per faction waiting in the queue for the BG to start, they might get bored and leave the queue to do something else or even go offline. So when other players will queue, they will not reach the right number too. On the other hand, if the BG starts at 3vs3, they will stay there and more players will most likely join them soon.
 
 You probably want to set the _MinPlayersPerTeam_ value of the **Random Battleground** the same as the one you set for Arathi Basin and Eye of The Storm. According to my experience, the best value is probably **between 3 and 5** (depends on the server population).
+
+In order to change those limitations, edit the [battleground_template](https://trinitycore.atlassian.net/wiki/spaces/tc/pages/2129945/battleground+template335) table of your _world_ database.
+
+### Allow your players to gain exp doing BGs
+
+WoW has been around for a while already, and veteran players will already know too well most of the quests around there. They will get bored to do the same things over and over. So why not allowing them to gain experience by fighting in the Battlegrounds?
+
+What you need to do is firstly edit your **worldserver.conf** and enable the XP for kills in BGs:
+
+`Battleground.GiveXPForKills = 1`
+
+Also, ideally you want to allow the players to gain exp in the BG with the same (or higher) speed that they would do by doing simple quests. Keeping in mind that when you kill someone in BG, the exp is divided with all your team players that are around you when the kill occurs, you need to set this value very high.
+
+In your **worldserver.conf** change the `Rate.XP.BattlegroundKill` value to the preferred value. If in your server your normal exp rate is 1x or 2x, you probably want to set the `Rate.XP.BattlegroundKill` somewhere around 30x. I know it sounds too much: it is not.
+
+`Rate.XP.BattlegroundKill = 30`
+
+You want your 10-79 players to crave for BGs, and you don't want them to think like _"I would exp faster with quests rather than doing BGs"_.
 
 TO BE CONTINUED...
