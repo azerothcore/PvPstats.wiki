@@ -1,1 +1,1 @@
-Check the [README.md](https://github.com/ShinDarth/PvPstats#pvpstats) for an overview about PvPstas & setup instructions.
+For an overview about PvPstas & setup instructions, check the [README.md](https://github.com/ShinDarth/PvPstats#pvpstats).
