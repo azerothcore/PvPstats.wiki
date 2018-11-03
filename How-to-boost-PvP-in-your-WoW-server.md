@@ -50,7 +50,7 @@ Don't make your players wait until level 80 (or whatever is the maximum level of
 
 It is very common for small and medium size private servers to have zero or very little activity in Battlegrounds of brackets prior to 80 (10-19, 20-29, etc...). The good news is, this can be changed with some little efforts. Keep reading.
 
-### Change the MinPlayersPerTeam default value of Battlegrounds
+### 3.1) Change the MinPlayersPerTeam default value of Battlegrounds
 
 Trust me, a **Warsong Gulch** is fun even with 2 vs 2 players. Once it's started, it's even easier that more players will join. Then of course, the more the merrier. It is **crucial** to change this limit if you want to see people joining Battlegrounds at the earliest levels (10-19), since it's the only one they can join. There is another good reason to do it: people at level 80 might not always have the numbers to start a Random Battleground (for example in late night hours or in very small servers). Just do your players a favour and do it: **set _MinPlayersPerTeam_ of Warsong Gulch to 2**.
 
@@ -60,7 +60,7 @@ You probably want to set the _MinPlayersPerTeam_ value of the **Random Battlegro
 
 In order to change those limitations, edit the [battleground_template](https://trinitycore.atlassian.net/wiki/spaces/tc/pages/2129945/battleground+template335) table of your _world_ database.
 
-### Allow your players to gain exp doing BGs
+### 3.2) Allow your players to gain exp doing BGs
 
 WoW has been around for a while already, and veteran players will already know too well most of the quests around there. They will get bored to do the same things over and over. So why not allowing them to gain experience by fighting in the Battlegrounds?
 
@@ -75,5 +75,21 @@ In your **worldserver.conf** change the `Rate.XP.BattlegroundKill` value to the 
 `Rate.XP.BattlegroundKill = 30`
 
 You want your 10-79 players to crave for BGs, and you don't want them to think like _"I would exp faster with quests rather than doing BGs"_.
+
+After you do so, you can also add some [autobroadcast](https://trinitycore.atlassian.net/wiki/spaces/tc/pages/2129948/autobroadcast) text announces to inform your newcomers of the possibility of gaining exp fast doing BG starting from level 10 (that's when joining BGs becomes available in WOTLK).
+
+### 3.3) Promote Twinks
+
+[Twinks](http://wowwiki.wikia.com/wiki/Twink) are those characters with the experienced locked at a certain level (for example at 19, 69 or 79). I met a lot of people playing World of Warcraft for years and still ignoring their existence. If this is new for you, you are probably wondering _why on earth would you lock your experience?_.
+
+Actually there can be several reasons to do so. You might want to lock it temporarily, to accumulate honor and buy your basic PvP set for level 80 before even reaching the level 80, so when you unlock it and go to level 80 you are better prepared.
+
+However, the reason most players lock it is to just play a different game.
+
+For example, if you play PvP at level 79 or 69, you don't need to spend hours of your time doing PvE just to work on getting the best equipment to compete with others. At level 80, you cannot afford this PvP-only life if you want to be as strong as the other players. So people tend to lock at 69 or 79 when they want to do PvP only without being bothered with anything else.
+
+A different story is for twinks of level 19: there you do need a lot of PvE to prepare your character, but of course the instances are totally different than the 80 ones. Also the absence of your mount in BG makes the Warsong Gulch dynamics completely different than the ones played at higher levels. So people choose to twink at 19 to play in a different way, they also create guilds to do instances together for that level.
+
+You might want to inform your players of this possibility, to lock your exp you need an <Experience Eliminator> NPC. There is [one in Stormwind](https://wotlk-twinhead.twinstar.cz/?npc=35365) and [one in Orgrimmar](https://wotlk-twinhead.twinstar.cz/?npc=35364). Not very easy to be seen. Also, everytime you lock/unlock your exp you need 10 gold. It is nothing for an 80 characters, but an impossible price for a newcomer who has its first 19 character and wants to lock it. You may want to reduce this ridiculous price. 
 
 TO BE CONTINUED...
