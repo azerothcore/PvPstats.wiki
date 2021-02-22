@@ -103,3 +103,13 @@ For example, the people who queue for BG and then refuse to join it. Because thi
 
 Of course, you don't want to punish people for doing it once in a while, because they are probably doing it by mistake/coincidence.
 But you do want to punish repeated abuses, especially if you see that they are dualboxing.
+
+## Bonus: consider enabling cross-faction BGs
+
+There are pros and cons to this, but if your server population is not too high yet, you might opt for doing it.
+With cross0faction BG enabled, there is a much higher chance to start BGs.
+
+You can use this module for AC originally developed by [Winfidonarleyan](https://github.com/Winfidonarleyan) and improved by [Helias](https://github.com/Helias). If you use another emulator, you can adapt its code to make it work:
+
+- [azerothcore/mod-cfbg](https://github.com/azerothcore/mod-cfbg)
+
