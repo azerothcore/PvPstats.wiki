@@ -94,10 +94,12 @@ You might want to inform your players of this possibility, to lock your exp you 
 
 ## 4) Give periodic Awards for PvPstats winners
 
-_TODO_ 
+You can give in-game prizes for PvP winners of every month and bracket, this is something I've been doing with the servers I was collaborating with and players really like it.
 
 ## 5) Forbid abusing the BG queue and punish abusers
 
-_TODO_ 
+I've implemented a system in TrinityCore (now available also in AzerothCore) to keep track of queue abusers.
+For example, the people who queue for BG and then refuse to join it. Because this will cause unbalanced BGs to start.
 
-TO BE CONTINUED...
+Of course, you don't want to punish people for doing it once in a while, because they are probably doing it by mistake/coincidence.
+But you do want to punish repeated abuses, especially if you see that they are dualboxing.
