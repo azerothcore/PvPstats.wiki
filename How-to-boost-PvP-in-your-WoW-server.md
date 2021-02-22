@@ -96,13 +96,42 @@ You might want to inform your players of this possibility, to lock your exp you 
 
 You can give in-game prizes for PvP winners of every month and bracket, this is something I've been doing with the servers I was collaborating with and players really like it.
 
-## 5) Forbid abusing the BG queue and punish abusers
+## 5) Forbid abusing the BG queue, keep track of the abusers
 
 I've implemented a system in TrinityCore (now available also in AzerothCore) to keep track of queue abusers.
 For example, the people who queue for BG and then refuse to join it. Because this will cause unbalanced BGs to start.
 
 Of course, you don't want to punish people for doing it once in a while, because they are probably doing it by mistake/coincidence.
-But you do want to punish repeated abuses, especially if you see that they are dualboxing.
+But you do want to punish repeated abuses, especially if you see that they are dual boxing.
+
+The system can be enabled in any TrinityCore/AzerothCore-based emulators in `worldserver.conf`:
+
+```
+Battleground.TrackDeserters.Enable = 1
+```
+
+this will allow you to track every desertion action to the table `battleground_deserters` of your `characters` DB.
+
+The `type` field has this meaning:
+
+```cpp
+enum BattlegroundDesertionType
+{
+    BG_DESERTION_TYPE_LEAVE_BG          = 0, // player leaves the BG
+    BG_DESERTION_TYPE_OFFLINE           = 1, // player is kicked from BG because offline
+    BG_DESERTION_TYPE_LEAVE_QUEUE       = 2, // player is invited to join and refuses to do it
+    BG_DESERTION_TYPE_NO_ENTER_BUTTON   = 3, // player is invited to join and do nothing (time expires)
+    BG_DESERTION_TYPE_INVITE_LOGOUT     = 4, // player is invited to join and logs out
+};
+```
+
+We've also built some tooling based on that. You can try the [BG-Queue-Abuser-Viewer web tool](https://github.com/Helias/BG-Queue-Abuser-Viewer) from Helias to have a nice overview of all desertion actions, and decide to take action when needed.
+
+One more thing... Typically I prefer to **prevent** a problem rather than fixing it. That's why I've created this module to show a warning to a player whenever they cause unbalanced BGs:
+
+- [azerothcore/mod-desertion-warnings](https://github.com/azerothcore/mod-desertion-warnings)
+
+the module will give a warning to a player whenever he/she triggers a `BG_DESERTION_TYPE_LEAVE_QUEUE` or `BG_DESERTION_TYPE_NO_ENTER_BUTTON` action.
 
 ## Bonus: consider enabling cross-faction BGs
 
